@@ -1,0 +1,875 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Nudam Lakdiv | Infinity Portfolio System</title>
+  <meta name="description" content="God-level futuristic CV and portfolio website for Nudam Lakdiv with advanced UI, AI panel, gallery, certificates, themes, dashboard, and GitHub Pages support." />
+  <meta name="keywords" content="Nudam Lakdiv, portfolio, CV, futuristic website, cybersecurity, data science, web designer, student portfolio" />
+  <meta name="author" content="Nudam Lakdiv" />
+  <meta name="robots" content="index, follow" />
+  <meta name="theme-color" content="#050816" />
+  <meta property="og:title" content="Nudam Lakdiv | Infinity Portfolio System" />
+  <meta property="og:description" content="Advanced futuristic CV portfolio with dashboard UI, project showcase, AI panel, certificates, gallery, and premium interaction design." />
+  <meta property="og:type" content="website" />
+  <meta property="og:image" content="preview.jpg" />
+  <meta property="og:url" content="https://yourusername.github.io/nudam-portfolio/" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <link rel="icon" type="image/png" href="favicon.png" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&family=Orbitron:wght@500;700;800;900&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg: #040816;
+      --bg2: #091224;
+      --surface: rgba(10,18,35,.72);
+      --surface2: rgba(255,255,255,.05);
+      --line: rgba(255,255,255,.09);
+      --text: #f4f8ff;
+      --muted: #9cb0d2;
+      --cyan: #41f2ff;
+      --blue: #6aa7ff;
+      --violet: #9f72ff;
+      --pink: #ff79df;
+      --green: #56ffba;
+      --gold: #ffd36c;
+      --shadow: 0 24px 80px rgba(0,0,0,.38);
+      --glow: 0 0 40px rgba(65,242,255,.18);
+      --radius: 26px;
+      --container: 1260px;
+      --nav: 84px;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    body {
+      font-family: Inter, system-ui, sans-serif;
+      color: var(--text);
+      background:
+        radial-gradient(circle at 15% 18%, rgba(106,167,255,.18), transparent 16%),
+        radial-gradient(circle at 85% 12%, rgba(159,114,255,.16), transparent 18%),
+        radial-gradient(circle at 50% 86%, rgba(65,242,255,.12), transparent 20%),
+        linear-gradient(180deg, #03050d 0%, #050816 45%, #040712 100%);
+      overflow-x: hidden;
+      min-height: 100vh;
+    }
+    body.theme-neon {
+      --cyan: #00f0ff;
+      --blue: #49b4ff;
+      --violet: #8d63ff;
+      --pink: #ff44d0;
+    }
+    body.theme-royal {
+      --cyan: #7dd3fc;
+      --blue: #93c5fd;
+      --violet: #c084fc;
+      --pink: #f9a8d4;
+      --gold: #fcd34d;
+      background:
+        radial-gradient(circle at 15% 18%, rgba(252,211,77,.12), transparent 16%),
+        radial-gradient(circle at 85% 12%, rgba(192,132,252,.18), transparent 18%),
+        radial-gradient(circle at 50% 86%, rgba(125,211,252,.12), transparent 20%),
+        linear-gradient(180deg, #0b0618 0%, #120a24 45%, #080512 100%);
+    }
+    body.theme-light {
+      --bg: #edf6ff;
+      --bg2: #dfeeff;
+      --surface: rgba(255,255,255,.78);
+      --surface2: rgba(20,30,60,.05);
+      --line: rgba(30,40,70,.11);
+      --text: #0b1730;
+      --muted: #4e6181;
+      background:
+        radial-gradient(circle at 15% 18%, rgba(106,167,255,.16), transparent 16%),
+        radial-gradient(circle at 85% 12%, rgba(159,114,255,.12), transparent 18%),
+        radial-gradient(circle at 50% 86%, rgba(65,242,255,.10), transparent 20%),
+        linear-gradient(180deg, #f5fbff 0%, #ebf4ff 45%, #dfeeff 100%);
+    }
+    body::before {
+      content: "";
+      position: fixed;
+      inset: 0;
+      background:
+        linear-gradient(rgba(255,255,255,.025) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(255,255,255,.025) 1px, transparent 1px);
+      background-size: 42px 42px;
+      mask-image: radial-gradient(circle at center, black 18%, transparent 82%);
+      pointer-events: none;
+      z-index: -3;
+    }
+    .container { width: min(var(--container), calc(100% - 32px)); margin: 0 auto; }
+    .glass {
+      background: linear-gradient(180deg, rgba(255,255,255,.08), rgba(255,255,255,.03));
+      border: 1px solid var(--line);
+      box-shadow: var(--shadow), inset 0 1px 0 rgba(255,255,255,.08), var(--glow);
+      backdrop-filter: blur(18px);
+      -webkit-backdrop-filter: blur(18px);
+      border-radius: var(--radius);
+    }
+    canvas#bgCanvas { position: fixed; inset: 0; width: 100%; height: 100%; z-index: -4; pointer-events: none; }
+    .loading-screen {
+      position: fixed; inset: 0; z-index: 9999; display: grid; place-items: center;
+      background: radial-gradient(circle at center, rgba(65,242,255,.08), transparent 18%), #040714;
+      transition: opacity .8s ease, visibility .8s ease;
+    }
+    .loading-screen.hidden { opacity: 0; visibility: hidden; }
+    .loader-box { width: min(620px, calc(100% - 36px)); padding: 28px; text-align: center; }
+    .loader-title { font-family: Orbitron, sans-serif; font-size: clamp(2rem, 5vw, 3.2rem); letter-spacing: .08em; margin-bottom: 10px; }
+    .loader-sub { color: var(--muted); margin-bottom: 18px; }
+    .loader-track { height: 14px; border-radius: 999px; border: 1px solid var(--line); background: rgba(255,255,255,.04); overflow: hidden; }
+    .loader-fill { height: 100%; width: 0; border-radius: inherit; background: linear-gradient(90deg, var(--cyan), var(--violet), var(--pink)); box-shadow: 0 0 26px rgba(65,242,255,.35); transition: width .15s linear; }
+    .loader-status { display: flex; justify-content: space-between; gap: 12px; margin-top: 10px; color: var(--muted); }
+    .intro-video {
+      position: fixed; inset: 0; z-index: 9990; display: none; place-items: center;
+      background: rgba(2,6,14,.84); backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px);
+    }
+    .intro-video.active { display: grid; }
+    .intro-panel { width: min(980px, calc(100% - 24px)); padding: 18px; }
+    .intro-screen {
+      border-radius: 24px; min-height: 60vh; position: relative; overflow: hidden;
+      background: radial-gradient(circle at 50% 50%, rgba(65,242,255,.18), transparent 20%), linear-gradient(135deg, #061127, #0b1630, #090919);
+      display: grid; place-items: center;
+    }
+    .intro-screen::before {
+      content: ""; position: absolute; inset: 0; background: linear-gradient(180deg, transparent, rgba(255,255,255,.03));
+    }
+    .intro-content { position: relative; z-index: 1; text-align: center; padding: 28px; }
+    .intro-content h2 { font-family: Orbitron, sans-serif; font-size: clamp(2rem, 6vw, 4rem); margin-bottom: 12px; }
+    .intro-content p { color: var(--muted); max-width: 60ch; margin: 0 auto 18px; line-height: 1.8; }
+    .scroll-progress { position: fixed; top: 0; left: 0; width: 0%; height: 4px; background: linear-gradient(90deg, var(--cyan), var(--violet), var(--pink)); z-index: 800; box-shadow: 0 0 18px rgba(65,242,255,.35); }
+    .cursor-glow, .cursor-ring { position: fixed; pointer-events: none; z-index: 900; transform: translate(-50%, -50%); }
+    .cursor-glow { width: 14px; height: 14px; border-radius: 50%; background: radial-gradient(circle, rgba(65,242,255,.95), rgba(65,242,255,.08)); box-shadow: 0 0 30px rgba(65,242,255,.45); }
+    .cursor-ring { width: 34px; height: 34px; border-radius: 50%; border: 1px solid rgba(255,255,255,.45); transition: width .22s ease, height .22s ease, border-color .22s ease; }
+    nav { position: sticky; top: 12px; z-index: 350; padding-top: 14px; }
+    .nav-wrap { min-height: var(--nav); display: flex; align-items: center; justify-content: space-between; gap: 16px; padding: 14px 18px; }
+    .brand { display: flex; align-items: center; gap: 14px; }
+    .brand-badge { width: 48px; height: 48px; border-radius: 16px; background: conic-gradient(from 200deg, var(--cyan), var(--blue), var(--violet), var(--pink), var(--cyan)); padding: 2px; box-shadow: 0 0 28px rgba(65,242,255,.22); }
+    .brand-core { width: 100%; height: 100%; border-radius: 14px; background: var(--bg); display: grid; place-items: center; font-family: Orbitron, sans-serif; font-weight: 900; }
+    .brand-text strong { display: block; font-family: Orbitron, sans-serif; letter-spacing: .08em; font-size: .96rem; }
+    .brand-text span { color: var(--muted); font-size: .78rem; }
+    .nav-center, .nav-actions, .hero-actions, .hero-tags, .chip-row, .project-links, .theme-row { display: flex; gap: 10px; flex-wrap: wrap; }
+    .nav-center { justify-content: center; }
+    .nav-actions { justify-content: flex-end; }
+    .nav-link, .btn, .mini-btn, .theme-btn {
+      text-decoration: none; color: var(--text); border: 1px solid var(--line); background: rgba(255,255,255,.03);
+      padding: 11px 14px; border-radius: 14px; font-weight: 600; transition: .25s ease; display: inline-flex; align-items: center; justify-content: center; gap: 8px; cursor: pointer;
+    }
+    .nav-link:hover, .btn:hover, .mini-btn:hover, .theme-btn:hover { transform: translateY(-2px); border-color: rgba(65,242,255,.36); box-shadow: 0 16px 40px rgba(0,0,0,.22), 0 0 22px rgba(65,242,255,.12); }
+    .primary { background: linear-gradient(135deg, rgba(65,242,255,.16), rgba(159,114,255,.16)); border-color: rgba(65,242,255,.3); }
+    .hero { min-height: calc(100svh - 40px); display: grid; align-items: center; padding: 30px 0 58px; }
+    .hero-grid { display: grid; grid-template-columns: 1.1fr .9fr; gap: 22px; align-items: stretch; }
+    .hero-card, .card { padding: 24px; position: relative; overflow: hidden; }
+    .hero-card::before, .card::after { content: ""; position: absolute; inset: 0; pointer-events: none; }
+    .hero-card::before { width: 360px; height: 360px; right: -120px; top: -120px; background: radial-gradient(circle, rgba(65,242,255,.18), transparent 68%); inset: auto -120px auto auto; }
+    .card::after { background: linear-gradient(130deg, transparent 65%, rgba(255,255,255,.06)); }
+    .eyebrow { display: inline-flex; align-items: center; gap: 12px; color: var(--cyan); font-size: .82rem; font-weight: 800; text-transform: uppercase; letter-spacing: .18em; margin-bottom: 18px; }
+    .eyebrow::before { content: ""; width: 42px; height: 1px; background: linear-gradient(90deg, transparent, var(--cyan)); }
+    h1, h2 { font-family: Orbitron, sans-serif; letter-spacing: -.03em; }
+    h1 { font-size: clamp(2.7rem, 7vw, 6rem); line-height: .94; margin-bottom: 14px; }
+    h2 { font-size: clamp(1.8rem, 4vw, 2.8rem); }
+    .gradient-text { background: linear-gradient(90deg, #fff, #b9f2ff 40%, #ceb7ff 72%, #ffb9ef); -webkit-background-clip: text; background-clip: text; color: transparent; }
+    .lead, .section-head p, .card p { color: var(--muted); line-height: 1.8; }
+    .tag, .chip { padding: 10px 12px; border-radius: 999px; border: 1px solid var(--line); background: rgba(255,255,255,.03); font-weight: 600; font-size: .9rem; }
+    .hero-metrics, .grid-2, .grid-3, .grid-4, .social-grid, .contact-grid, .dashboard, .cert-grid, .dock { display: grid; gap: 18px; }
+    .hero-metrics { margin-top: 28px; grid-template-columns: repeat(4, 1fr); }
+    .metric { padding: 16px; border-radius: 18px; border: 1px solid var(--line); background: rgba(255,255,255,.03); position: relative; overflow: hidden; }
+    .metric strong { display: block; font-family: Orbitron, sans-serif; font-size: 1.5rem; margin-bottom: 4px; }
+    .metric span { color: var(--muted); font-size: .9rem; }
+    .hero-side { display: grid; gap: 18px; }
+    .system-core { min-height: 430px; padding: 18px; }
+    .orbital-zone { min-height: 100%; border-radius: 26px; border: 1px solid var(--line); background: radial-gradient(circle at center, rgba(65,242,255,.17), transparent 12%), radial-gradient(circle at center, rgba(159,114,255,.12), transparent 32%), linear-gradient(180deg, rgba(255,255,255,.04), rgba(255,255,255,.01)); position: relative; overflow: hidden; }
+    .planet, .ring, .node, .satellite { position: absolute; inset: 50% auto auto 50%; transform: translate(-50%, -50%); border-radius: 50%; }
+    .planet { width: 118px; height: 118px; background: radial-gradient(circle at 30% 30%, #fff, #9cf0ff 24%, var(--cyan) 52%, #112950 78%); box-shadow: 0 0 60px rgba(65,242,255,.28); }
+    .ring { border: 1px solid rgba(255,255,255,.12); animation: spin linear infinite; }
+    .ring.r1 { width: 220px; height: 220px; animation-duration: 18s; }
+    .ring.r2 { width: 320px; height: 320px; animation-duration: 28s; }
+    .ring.r3 { width: 430px; height: 430px; animation-duration: 40s; }
+    .node { width: 14px; height: 14px; background: #fff; box-shadow: 0 0 18px rgba(255,255,255,.7); }
+    .ring.r1 .node { top: -7px; left: 50%; }
+    .ring.r2 .node { top: 50%; left: -7px; background: var(--cyan); box-shadow: 0 0 18px rgba(65,242,255,.7); }
+    .ring.r3 .node { top: 50%; right: -7px; left: auto; background: var(--violet); box-shadow: 0 0 18px rgba(159,114,255,.7); }
+    .satellite { width: 160px; padding: 14px; border: 1px solid var(--line); background: rgba(5,10,24,.55); backdrop-filter: blur(10px); transform: none; border-radius: 18px; animation: floatCard 5s ease-in-out infinite; }
+    .satellite h4 { font-size: .84rem; color: var(--cyan); text-transform: uppercase; letter-spacing: .12em; margin-bottom: 6px; }
+    .satellite p { font-size: .84rem; color: var(--muted); line-height: 1.6; }
+    .satellite.s1 { top: 22px; left: 22px; } .satellite.s2 { top: 22px; right: 22px; animation-delay: .7s; } .satellite.s3 { bottom: 22px; left: 26px; animation-delay: 1.2s; } .satellite.s4 { bottom: 22px; right: 22px; animation-delay: 1.8s; }
+    .profile-card { display: grid; grid-template-columns: 140px 1fr; gap: 16px; align-items: center; }
+    .profile-photo {
+      width: 140px; height: 140px; border-radius: 24px; border: 1px solid var(--line); background:
+      linear-gradient(135deg, rgba(65,242,255,.25), rgba(159,114,255,.18)), url('profile.jpg') center/cover no-repeat;
+      box-shadow: 0 0 30px rgba(65,242,255,.2);
+    }
+    section { padding: 34px 0; scroll-margin-top: 110px; }
+    .section-head { display: flex; justify-content: space-between; align-items: end; gap: 12px; flex-wrap: wrap; margin-bottom: 20px; }
+    .grid-2 { grid-template-columns: repeat(2, 1fr); }
+    .grid-3 { grid-template-columns: repeat(3, 1fr); }
+    .grid-4 { grid-template-columns: repeat(4, 1fr); }
+    .dashboard { grid-template-columns: 1.05fr .95fr; }
+    .skill-stack { display: grid; gap: 14px; margin-top: 16px; }
+    .skill-row { display: grid; gap: 8px; }
+    .skill-head { display: flex; justify-content: space-between; gap: 12px; font-weight: 700; }
+    .skill-track { height: 12px; border-radius: 999px; overflow: hidden; background: rgba(255,255,255,.04); border: 1px solid var(--line); }
+    .skill-fill { height: 100%; width: 0; border-radius: inherit; background: linear-gradient(90deg, var(--cyan), var(--violet), var(--pink)); box-shadow: 0 0 18px rgba(65,242,255,.22); transition: width 1.2s cubic-bezier(.2,.8,.2,1); }
+    .radar-wrap { display: grid; place-items: center; }
+    .radar { width: min(360px, 100%); aspect-ratio: 1; border-radius: 50%; position: relative; border: 1px solid var(--line); overflow: hidden; background: radial-gradient(circle at center, rgba(65,242,255,.12), transparent 18%), radial-gradient(circle at center, transparent 24%, rgba(255,255,255,.07) 24%, transparent 25%), radial-gradient(circle at center, transparent 42%, rgba(255,255,255,.07) 42%, transparent 43%), radial-gradient(circle at center, transparent 60%, rgba(255,255,255,.07) 60%, transparent 61%), radial-gradient(circle at center, transparent 78%, rgba(255,255,255,.07) 78%, transparent 79%); }
+    .radar::before { content: ""; position: absolute; inset: 0; background: conic-gradient(from 0deg, transparent 0 82%, rgba(65,242,255,.28) 88%, transparent 94% 100%); animation: sweep 5s linear infinite; }
+    .radar svg, .skills-chart { position: absolute; inset: 0; width: 100%; height: 100%; }
+    .project-filter { display: flex; gap: 10px; flex-wrap: wrap; margin-bottom: 16px; }
+    .filter-btn.active, .theme-btn.active { background: linear-gradient(135deg, rgba(65,242,255,.18), rgba(159,114,255,.18)); border-color: rgba(65,242,255,.34); }
+    .project-card { min-height: 310px; display: flex; flex-direction: column; justify-content: space-between; }
+    .project-meta { display: flex; justify-content: space-between; align-items: start; gap: 12px; margin-bottom: 12px; }
+    .project-no { font-family: Orbitron, sans-serif; color: var(--cyan); font-size: .95rem; }
+    .gallery-slider { position: relative; overflow: hidden; border-radius: 22px; min-height: 380px; }
+    .gallery-track { display: flex; transition: transform .55s ease; }
+    .gallery-slide { min-width: 100%; display: grid; grid-template-columns: 1fr 1fr; gap: 18px; align-items: center; padding: 18px; }
+    .gallery-image { min-height: 280px; border-radius: 20px; border: 1px solid var(--line); background-size: cover; background-position: center; box-shadow: inset 0 1px 0 rgba(255,255,255,.08); }
+    .gallery-image.g1 { background-image: linear-gradient(135deg, rgba(65,242,255,.18), rgba(159,114,255,.18)), url('project1.jpg'); }
+    .gallery-image.g2 { background-image: linear-gradient(135deg, rgba(255,211,108,.12), rgba(159,114,255,.18)), url('project2.jpg'); }
+    .gallery-image.g3 { background-image: linear-gradient(135deg, rgba(86,255,186,.14), rgba(65,242,255,.16)), url('project3.jpg'); }
+    .gallery-dots { display: flex; gap: 8px; justify-content: center; margin-top: 14px; }
+    .gallery-dot { width: 12px; height: 12px; border-radius: 50%; border: 1px solid var(--line); background: rgba(255,255,255,.1); cursor: pointer; }
+    .gallery-dot.active { background: var(--cyan); box-shadow: 0 0 14px rgba(65,242,255,.5); }
+    .timeline { display: grid; gap: 16px; position: relative; }
+    .timeline::before { content: ""; position: absolute; left: 20px; top: 8px; bottom: 8px; width: 1px; background: linear-gradient(var(--cyan), transparent 92%); opacity: .55; }
+    .timeline-item { display: grid; grid-template-columns: 52px 1fr; gap: 14px; align-items: start; padding: 16px; border-radius: 22px; border: 1px solid var(--line); background: rgba(255,255,255,.025); }
+    .timeline-dot { width: 18px; height: 18px; border-radius: 50%; margin: 8px auto 0; background: linear-gradient(135deg, var(--cyan), var(--violet)); box-shadow: 0 0 20px rgba(65,242,255,.35); }
+    .cert-grid { grid-template-columns: repeat(3, 1fr); }
+    .certificate-card { min-height: 220px; }
+    .certificate-badge { display: inline-block; margin-top: 14px; padding: 8px 12px; border-radius: 999px; border: 1px solid rgba(255,211,108,.25); background: rgba(255,211,108,.08); color: var(--gold); font-weight: 700; }
+    .dock { position: fixed; left: 18px; bottom: 18px; z-index: 500; gap: 10px; }
+    .dock a { width: 48px; height: 48px; border-radius: 16px; display: grid; place-items: center; text-decoration: none; color: var(--text); border: 1px solid var(--line); background: rgba(255,255,255,.05); backdrop-filter: blur(10px); }
+    .dock a:hover { transform: translateY(-2px); border-color: rgba(65,242,255,.35); }
+    .contact-grid { grid-template-columns: 1.05fr .95fr; }
+    form { display: grid; gap: 14px; }
+    .field { display: grid; gap: 8px; } .field label { font-weight: 700; font-size: .94rem; }
+    input, textarea { width: 100%; border: 1px solid var(--line); background: rgba(255,255,255,.04); color: var(--text); border-radius: 16px; padding: 14px 16px; font: inherit; outline: none; transition: .25s ease; }
+    input:focus, textarea:focus { border-color: rgba(65,242,255,.4); box-shadow: 0 0 0 4px rgba(65,242,255,.08); }
+    textarea { min-height: 140px; resize: vertical; }
+    .social-grid { grid-template-columns: repeat(2, 1fr); }
+    .social-card { padding: 14px; border-radius: 16px; border: 1px solid var(--line); background: rgba(255,255,255,.03); }
+    .social-card small { color: var(--muted); display: block; margin-bottom: 4px; }
+    .clock-box, .counter-box { display: flex; justify-content: space-between; gap: 12px; align-items: center; padding: 14px; border: 1px solid var(--line); border-radius: 16px; background: rgba(255,255,255,.03); }
+    .counter-number { font-family: Orbitron, sans-serif; font-size: 1.3rem; }
+    .chatbot { min-height: 420px; display: grid; grid-template-rows: auto 1fr auto; overflow: hidden; }
+    .chat-header { padding: 14px 16px; border-bottom: 1px solid var(--line); background: rgba(255,255,255,.03); display: flex; justify-content: space-between; align-items: center; }
+    .chat-messages { padding: 16px; display: grid; gap: 12px; overflow: auto; max-height: 330px; }
+    .msg { max-width: 86%; padding: 12px 14px; border-radius: 16px; border: 1px solid var(--line); line-height: 1.7; }
+    .msg.bot { background: rgba(65,242,255,.08); } .msg.user { background: rgba(159,114,255,.10); margin-left: auto; }
+    .chat-input-row { padding: 14px; border-top: 1px solid var(--line); display: grid; grid-template-columns: 1fr auto; gap: 10px; }
+    .terminal { min-height: 340px; display: grid; grid-template-rows: auto 1fr; overflow: hidden; }
+    .terminal-top { display: flex; align-items: center; justify-content: space-between; gap: 10px; padding: 14px 16px; border-bottom: 1px solid var(--line); background: rgba(255,255,255,.03); }
+    .terminal-dots { display: flex; gap: 8px; } .terminal-dots span { width: 10px; height: 10px; border-radius: 50%; display: block; background: #ff6b6b; } .terminal-dots span:nth-child(2){background:#ffd166;} .terminal-dots span:nth-child(3){background:#5ce091;}
+    .terminal-body { font-family: Consolas, Monaco, monospace; padding: 18px; line-height: 1.8; color: #d8e7ff; font-size: .95rem; background: rgba(3,8,18,.65); }
+    .typing::after { content: "_"; animation: blink 1s step-end infinite; }
+    .page-tabs { display: flex; gap: 10px; flex-wrap: wrap; margin-bottom: 16px; }
+    .page-panel { display: none; } .page-panel.active { display: block; }
+    .music-btn.playing { background: linear-gradient(135deg, rgba(86,255,186,.16), rgba(65,242,255,.16)); border-color: rgba(86,255,186,.35); }
+    .modal, .command-palette { position: fixed; inset: 0; display: none; align-items: center; justify-content: center; z-index: 700; background: rgba(2,6,14,.55); backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px); padding: 18px; }
+    .modal.active, .command-palette.active { display: flex; }
+    .modal-card, .command-card { width: min(780px, 100%); max-height: 88vh; overflow: auto; padding: 24px; }
+    .modal-top, .command-top { display: flex; justify-content: space-between; gap: 12px; align-items: center; margin-bottom: 16px; }
+    .command-input { width: 100%; margin-bottom: 14px; }
+    .command-list { display: grid; gap: 10px; }
+    .command-item { padding: 14px; border-radius: 16px; border: 1px solid var(--line); background: rgba(255,255,255,.03); cursor: pointer; transition: .2s ease; }
+    .command-item:hover { transform: translateY(-2px); border-color: rgba(65,242,255,.35); }
+    footer { padding: 26px 0 42px; color: var(--muted); }
+    .footer-box { padding: 18px; display: flex; justify-content: space-between; gap: 12px; flex-wrap: wrap; align-items: center; }
+    .footer-socials { display: flex; gap: 10px; flex-wrap: wrap; }
+    .footer-socials a { color: var(--text); text-decoration: none; border: 1px solid var(--line); padding: 10px 12px; border-radius: 12px; background: rgba(255,255,255,.03); }
+    .reveal { opacity: 0; transform: translateY(24px) scale(.985); transition: .82s cubic-bezier(.2,.8,.2,1); }
+    .reveal.show { opacity: 1; transform: translateY(0) scale(1); }
+    .scroll-top { position: fixed; right: 18px; bottom: 18px; z-index: 500; opacity: 0; pointer-events: none; transform: translateY(16px); transition: .25s ease; }
+    .scroll-top.show { opacity: 1; pointer-events: auto; transform: translateY(0); }
+    @keyframes spin { from { transform: translate(-50%, -50%) rotate(0deg); } to { transform: translate(-50%, -50%) rotate(360deg); } }
+    @keyframes floatCard { 0%,100% { transform: translateY(0); } 50% { transform: translateY(-10px); } }
+    @keyframes sweep { from { transform: rotate(0deg); } to { transform: rotate(360deg); } }
+    @keyframes blink { 50% { opacity: 0; } }
+    @media (max-width: 1120px) {
+      .hero-grid, .dashboard, .contact-grid, .grid-2, .grid-3, .grid-4, .cert-grid { grid-template-columns: 1fr; }
+      .hero-metrics { grid-template-columns: repeat(2, 1fr); }
+      .gallery-slide { grid-template-columns: 1fr; }
+      .nav-wrap { flex-direction: column; align-items: stretch; }
+      .nav-center, .nav-actions { justify-content: center; }
+      .dock { left: auto; right: 18px; }
+    }
+    @media (max-width: 760px) {
+      .hero-card, .card, .modal-card, .command-card { padding: 20px; }
+      .hero-metrics, .social-grid { grid-template-columns: 1fr; }
+      .profile-card { grid-template-columns: 1fr; }
+      .profile-photo { width: 100%; max-width: 220px; height: 220px; }
+      .cursor-glow, .cursor-ring, .dock { display: none; }
+      .ring.r3 { width: 330px; height: 330px; } .ring.r2 { width: 240px; height: 240px; } .ring.r1 { width: 160px; height: 160px; } .planet { width: 90px; height: 90px; }
+    }
+  </style>
+</head>
+<body class="theme-neon">
+  <div class="scroll-progress" id="scrollProgress"></div>
+  <canvas id="bgCanvas"></canvas>
+
+  <div class="loading-screen" id="loadingScreen">
+    <div class="loader-box glass">
+      <div class="loader-title">INFINITY PORTFOLIO</div>
+      <div class="loader-sub">Booting world-class digital identity system...</div>
+      <div class="loader-track"><div class="loader-fill" id="loaderFill"></div></div>
+      <div class="loader-status"><span id="loaderText">Initializing interface core...</span><span id="loaderPercent">0%</span></div>
+    </div>
+  </div>
+
+  <div class="intro-video active" id="introVideo">
+    <div class="intro-panel glass">
+      <div class="intro-screen">
+        <div class="intro-content">
+          <h2><span class="gradient-text">Welcome to the Future</span></h2>
+          <p>A premium cinematic intro layer for your world-class CV and portfolio website. Replace this with a real intro video later if you want.</p>
+          <div class="hero-actions" style="justify-content:center;">
+            <button class="btn primary" id="enterSiteBtn">Enter Website</button>
+            <button class="btn" id="skipIntroBtn">Skip Intro</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="cursor-glow" id="cursorGlow"></div>
+  <div class="cursor-ring" id="cursorRing"></div>
+
+  <nav>
+    <div class="container">
+      <div class="nav-wrap glass reveal show">
+        <div class="brand">
+          <div class="brand-badge"><div class="brand-core">NL</div></div>
+          <div class="brand-text">
+            <strong>NUDAM LAKDIV</strong>
+            <span>Infinity CV / Portfolio System</span>
+          </div>
+        </div>
+        <div class="nav-center">
+          <a class="nav-link" href="#about">About</a>
+          <a class="nav-link" href="#skills">Skills</a>
+          <a class="nav-link" href="#projects">Projects</a>
+          <a class="nav-link" href="#journey">Journey</a>
+          <a class="nav-link" href="#contact">Contact</a>
+        </div>
+        <div class="nav-actions">
+          <button class="mini-btn" id="commandToggle">Command</button>
+          <button class="mini-btn music-btn" id="musicToggle">Music</button>
+          <a class="btn primary" href="resume.pdf" download>Download CV</a>
+        </div>
+      </div>
+    </div>
+  </nav>
+
+  <header class="hero">
+    <div class="container hero-grid">
+      <div class="hero-card glass reveal show">
+        <div class="eyebrow">Premium founder-style digital identity</div>
+        <h1><span class="gradient-text">Nudam</span><br/>Lakdiv</h1>
+        <p class="lead">Student • Entrepreneur • Future Cybersecurity Engineer & Data Scientist. I build futuristic digital identities, modern websites, cinematic visual systems, and ambitious tech-driven ideas.</p>
+        <div class="hero-tags">
+          <span class="tag">Cybersecurity Vision</span>
+          <span class="tag">Modern Web Architect</span>
+          <span class="tag">Creative Technologist</span>
+          <span class="tag">Young Entrepreneur</span>
+        </div>
+        <div class="hero-actions">
+          <a class="btn primary" href="#projects">Explore Projects</a>
+          <a class="btn" href="#contact">Work With Me</a>
+          <button class="btn" id="openProfileModal">Open AI Profile</button>
+        </div>
+        <div class="hero-metrics">
+          <div class="metric"><strong data-count="16">0</strong><span>Age / growth phase</span></div>
+          <div class="metric"><strong data-count="95">0</strong><span>Creative performance</span></div>
+          <div class="metric"><strong data-count="24">0</strong><span>Idea mode</span></div>
+          <div class="metric"><strong data-count="100">0</strong><span>Ambition level</span></div>
+        </div>
+      </div>
+
+      <div class="hero-side">
+        <div class="system-core glass reveal">
+          <div class="orbital-zone">
+            <div class="ring r3"><div class="node"></div></div>
+            <div class="ring r2"><div class="node"></div></div>
+            <div class="ring r1"><div class="node"></div></div>
+            <div class="planet"></div>
+            <div class="satellite s1"><h4>Status</h4><p>Building premium portfolio ecosystems.</p></div>
+            <div class="satellite s2"><h4>Mode</h4><p>Creative, strategic, future-focused.</p></div>
+            <div class="satellite s3"><h4>Mission</h4><p>Cybersecurity + data science path.</p></div>
+            <div class="satellite s4"><h4>Region</h4><p>Sri Lanka digital talent network.</p></div>
+          </div>
+        </div>
+        <div class="card glass reveal profile-card">
+          <div class="profile-photo" aria-label="Profile photo placeholder"></div>
+          <div>
+            <h3>Personal Profile Card</h3>
+            <p>This section is ready for your real profile photo. Replace <b>profile.jpg</b> with your own image to make this portfolio look elite.</p>
+            <div class="chip-row">
+              <span class="chip">Founder Presence</span>
+              <span class="chip">Cinematic Style</span>
+              <span class="chip">Premium Identity</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <section id="about">
+      <div class="container">
+        <div class="section-head reveal"><div><h2>About / Identity</h2><p>A world-class personal summary section with story, direction, and premium visual positioning.</p></div></div>
+        <div class="grid-4">
+          <article class="card glass reveal"><h3>Who I Am</h3><p>I am a student with a strong creative and entrepreneurial mindset, building a modern digital identity from an early stage.</p></article>
+          <article class="card glass reveal"><h3>What I Build</h3><p>I create futuristic websites, branding systems, visual content, promotional designs, and polished online experiences.</p></article>
+          <article class="card glass reveal"><h3>My Direction</h3><p>I am moving toward cybersecurity engineering and data science while sharpening design, strategy, and tech skills.</p></article>
+          <article class="card glass reveal"><h3>My Advantage</h3><p>I combine discipline, imagination, digital style, and long-term ambition into one powerful growth-focused profile.</p></article>
+        </div>
+      </div>
+    </section>
+
+    <section id="skills">
+      <div class="container">
+        <div class="section-head reveal"><div><h2>Skill Command Center</h2><p>Animated bars, radar UI, and extra graph area create a more advanced CV dashboard experience.</p></div></div>
+        <div class="dashboard">
+          <div class="card glass reveal">
+            <h3>Core Performance Index</h3>
+            <div class="chip-row"><span class="chip">Web Design</span><span class="chip">Creative Strategy</span><span class="chip">Brand Thinking</span><span class="chip">Video Design</span><span class="chip">Business Vision</span><span class="chip">Tech Learning</span></div>
+            <div class="skill-stack">
+              <div class="skill-row"><div class="skill-head"><span>Modern Website Design</span><span>95%</span></div><div class="skill-track"><div class="skill-fill" data-width="95%"></div></div></div>
+              <div class="skill-row"><div class="skill-head"><span>Creative Direction</span><span>92%</span></div><div class="skill-track"><div class="skill-fill" data-width="92%"></div></div></div>
+              <div class="skill-row"><div class="skill-head"><span>Brand Storytelling</span><span>89%</span></div><div class="skill-track"><div class="skill-fill" data-width="89%"></div></div></div>
+              <div class="skill-row"><div class="skill-head"><span>Entrepreneurial Thinking</span><span>91%</span></div><div class="skill-track"><div class="skill-fill" data-width="91%"></div></div></div>
+              <div class="skill-row"><div class="skill-head"><span>Content Production</span><span>90%</span></div><div class="skill-track"><div class="skill-fill" data-width="90%"></div></div></div>
+              <div class="skill-row"><div class="skill-head"><span>Cybersecurity Path</span><span>84%</span></div><div class="skill-track"><div class="skill-fill" data-width="84%"></div></div></div>
+            </div>
+          </div>
+          <div class="card glass reveal radar-wrap">
+            <div class="radar">
+              <svg viewBox="0 0 100 100" aria-hidden="true">
+                <polygon points="50,14 77,30 71,70 50,84 26,68 22,32" fill="rgba(65,242,255,.16)" stroke="rgba(65,242,255,.65)" stroke-width="1.2"></polygon>
+                <circle cx="50" cy="14" r="2.2" fill="#fff"></circle><circle cx="77" cy="30" r="2.2" fill="#fff"></circle><circle cx="71" cy="70" r="2.2" fill="#fff"></circle><circle cx="50" cy="84" r="2.2" fill="#fff"></circle><circle cx="26" cy="68" r="2.2" fill="#fff"></circle><circle cx="22" cy="32" r="2.2" fill="#fff"></circle>
+              </svg>
+              <svg class="skills-chart" viewBox="0 0 100 100"><polyline fill="none" stroke="rgba(255,211,108,.85)" stroke-width="1.5" points="15,80 28,58 42,62 56,40 70,47 84,20"></polyline></svg>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="projects">
+      <div class="container">
+        <div class="section-head reveal"><div><h2>Project Universe</h2><p>Includes project filters, screenshot placeholders, and a premium gallery slider for stronger portfolio presentation.</p></div></div>
+        <div class="project-filter reveal">
+          <button class="mini-btn filter-btn active" data-filter="all">All</button>
+          <button class="mini-btn filter-btn" data-filter="web">Web</button>
+          <button class="mini-btn filter-btn" data-filter="brand">Branding</button>
+          <button class="mini-btn filter-btn" data-filter="creative">Creative</button>
+        </div>
+        <div class="grid-3" id="projectGrid">
+          <article class="card glass project-card reveal" data-category="web"><div><div class="project-meta"><span class="project-no">PRJ-001</span><span class="chip">Web</span></div><h3>Infinity CV Portfolio</h3><p>A cinematic one-page identity system with command controls, premium animations, loading experience, skill intelligence, and GitHub Pages compatibility.</p></div><div class="project-links"><button class="btn project-open" data-title="Infinity CV Portfolio" data-text="A fully premium futuristic portfolio website built using modern HTML, CSS, and JavaScript with animations, dashboard UI, command palette, and responsive layout.">Details</button><a class="btn" href="#gallery">Screenshots</a></div></article>
+          <article class="card glass project-card reveal" data-category="brand"><div><div class="project-meta"><span class="project-no">PRJ-002</span><span class="chip">Branding</span></div><h3>Luxury Digital Brand Identity</h3><p>A premium visual branding showcase for a personal or business identity, using powerful typography, polished presentation, and modern design language.</p></div><div class="project-links"><button class="btn project-open" data-title="Luxury Digital Brand Identity" data-text="A clean high-end brand concept featuring color systems, logo spaces, premium cards, and presentation-ready visual sections.">Details</button><a class="btn" href="#gallery">Preview</a></div></article>
+          <article class="card glass project-card reveal" data-category="creative"><div><div class="project-meta"><span class="project-no">PRJ-003</span><span class="chip">Creative</span></div><h3>Cinematic Content Hub</h3><p>A visual showcase for posters, sports ads, YouTube edits, and cinematic promotional work with a modern gallery-ready structure.</p></div><div class="project-links"><button class="btn project-open" data-title="Cinematic Content Hub" data-text="A creative showcase space for posters, ads, sports club visuals, and content campaigns presented in a premium story-driven format.">Details</button><a class="btn" href="#gallery">Gallery</a></div></article>
+        </div>
+      </div>
+    </section>
+
+    <section id="gallery">
+      <div class="container">
+        <div class="section-head reveal"><div><h2>Project Image Gallery Slider</h2><p>Replace project1.jpg, project2.jpg, and project3.jpg with your real screenshots for a world-class project showcase.</p></div></div>
+        <div class="gallery-slider glass reveal">
+          <div class="gallery-track" id="galleryTrack">
+            <div class="gallery-slide"><div class="gallery-image g1"></div><div><h3>Portfolio Dashboard Screenshot</h3><p>Use this area for your real website screenshot. This adds a polished portfolio case-study feel.</p><div class="chip-row"><span class="chip">UI/UX</span><span class="chip">3D Hover</span><span class="chip">Interactive</span></div></div></div>
+            <div class="gallery-slide"><div class="gallery-image g2"></div><div><h3>Branding Presentation Screenshot</h3><p>Use branded mockups, posters, and identity graphics here to make your site feel premium and visual.</p><div class="chip-row"><span class="chip">Branding</span><span class="chip">Presentation</span><span class="chip">Luxury Style</span></div></div></div>
+            <div class="gallery-slide"><div class="gallery-image g3"></div><div><h3>Cinematic Project Showcase</h3><p>Use ad visuals, trailers, social media designs, or poster work here for a richer creative identity.</p><div class="chip-row"><span class="chip">Cinematic</span><span class="chip">Creative</span><span class="chip">Showcase</span></div></div></div>
+          </div>
+        </div>
+        <div class="gallery-dots" id="galleryDots"><button class="gallery-dot active"></button><button class="gallery-dot"></button><button class="gallery-dot"></button></div>
+      </div>
+    </section>
+
+    <section id="journey">
+      <div class="container">
+        <div class="section-head reveal"><div><h2>Journey Timeline</h2><p>An elite timeline system that makes your personal story look stronger and more professional.</p></div></div>
+        <div class="timeline">
+          <div class="timeline-item glass reveal"><div class="timeline-dot"></div><div><h3>Academic Foundation</h3><p>Built academic discipline while exploring technology, communication, and creative digital skills.</p></div></div>
+          <div class="timeline-item glass reveal"><div class="timeline-dot"></div><div><h3>Creative Execution</h3><p>Developed posters, videos, promotional content, and polished web visuals for personal and project use.</p></div></div>
+          <div class="timeline-item glass reveal"><div class="timeline-dot"></div><div><h3>Entrepreneur Mindset</h3><p>Started thinking like a digital entrepreneur by combining creativity, branding, presentation, and project-building.</p></div></div>
+          <div class="timeline-item glass reveal"><div class="timeline-dot"></div><div><h3>Future Technology Mission</h3><p>Moving toward cybersecurity engineering and data science with a long-term plan to create powerful intelligent systems.</p></div></div>
+        </div>
+      </div>
+    </section>
+
+    <section id="advanced">
+      <div class="container">
+        <div class="section-head reveal"><div><h2>World-Class Advanced Facilities</h2><p>This section collects the most advanced facilities so the website feels unique, premium, and record-breaking.</p></div></div>
+        <div class="grid-4">
+          <article class="card glass reveal"><h3>AI Assistant Panel</h3><p>A smart portfolio assistant area can answer visitor questions about your profile, projects, and services.</p></article>
+          <article class="card glass reveal"><h3>Live Achievement Counter</h3><p>Animated counters for projects, creative works, awards, followers, or milestones create a world-record feel.</p></article>
+          <article class="card glass reveal"><h3>Multi-Theme System</h3><p>Switch between dark, neon, royal, and light visual modes with one click.</p></article>
+          <article class="card glass reveal"><h3>Elite Showcase Mode</h3><p>A flagship launch-style presentation experience for your best work, story, stats, and identity.</p></article>
+        </div>
+      </div>
+    </section>
+
+    <section id="certificates">
+      <div class="container">
+        <div class="section-head reveal"><div><h2>Certificate Showcase</h2><p>Replace these cards with real certificates, awards, competition wins, leadership positions, or training badges.</p></div></div>
+        <div class="cert-grid">
+          <article class="card glass certificate-card reveal"><h3>Creative Systems Mastery</h3><p>Visual storytelling, presentation logic, layout control, campaign thinking, and polished visual communication.</p><span class="certificate-badge">Verified Potential</span></article>
+          <article class="card glass certificate-card reveal"><h3>Technical Growth Track</h3><p>Modern web design, UI systems, digital tools, problem solving, and structured future-ready technology learning.</p><span class="certificate-badge">Advanced Track</span></article>
+          <article class="card glass certificate-card reveal"><h3>Leadership & Initiative</h3><p>Clear ambition, discipline, project ownership, and strategic thinking for long-term growth and achievement.</p><span class="certificate-badge">Elite Mindset</span></article>
+        </div>
+      </div>
+    </section>
+
+    <section id="extras">
+      <div class="container">
+        <div class="section-head reveal"><div><h2>AI + Live Dashboard Extras</h2><p>Visitor counter, real-time clock, theme selector, chatbot panel, and multi-page mode all in one place.</p></div></div>
+        <div class="grid-2">
+          <div class="card glass reveal">
+            <h3>Live Status Grid</h3>
+            <div class="counter-box"><span>Visitor Counter</span><strong class="counter-number" id="visitorCount">0</strong></div>
+            <div class="clock-box" style="margin-top:12px;"><span>Real-Time Clock</span><strong class="counter-number" id="clockText">00:00:00</strong></div>
+            <div class="theme-row" style="margin-top:16px;">
+              <button class="theme-btn active" data-theme="theme-neon">Neon</button>
+              <button class="theme-btn" data-theme="theme-royal">Royal</button>
+              <button class="theme-btn" data-theme="theme-light">Light</button>
+            </div>
+            <div class="page-tabs" style="margin-top:18px;">
+              <button class="mini-btn page-tab active" data-page="page1">Overview</button>
+              <button class="mini-btn page-tab" data-page="page2">Services</button>
+              <button class="mini-btn page-tab" data-page="page3">Achievements</button>
+            </div>
+            <div class="page-panel active" id="page1"><p>This single-file system simulates a multi-page portfolio using internal page panels. Great for GitHub Pages and beginner-friendly publishing.</p></div>
+            <div class="page-panel" id="page2"><p>Add services such as website design, visual branding, portfolio development, poster design, or content creation here.</p></div>
+            <div class="page-panel" id="page3"><p>Add awards, milestones, school achievements, certificate counts, clients, project wins, and growth metrics here.</p></div>
+          </div>
+          <div class="card glass chatbot reveal">
+            <div class="chat-header"><strong>Typing AI Chatbot Panel</strong><span style="color:var(--muted);">Portfolio Assistant</span></div>
+            <div class="chat-messages" id="chatMessages">
+              <div class="msg bot">Hello. I am the portfolio assistant. Ask me about skills, projects, services, or career goals.</div>
+            </div>
+            <div class="chat-input-row"><input id="chatInput" type="text" placeholder="Ask something like: What are your main skills?" /><button class="btn primary" id="chatSend">Send</button></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="contact">
+      <div class="container">
+        <div class="section-head reveal"><div><h2>Premium Contact Section</h2><p>This is already ready for GitHub Pages. Later you can connect Formspree or EmailJS for real email sending.</p></div></div>
+        <div class="contact-grid">
+          <div class="card glass reveal">
+            <form onsubmit="event.preventDefault(); alert('Demo form only. To receive real messages, connect Formspree or EmailJS later.');">
+              <div class="field"><label for="name">Your Name</label><input id="name" type="text" placeholder="Enter your name" /></div>
+              <div class="field"><label for="email">Email</label><input id="email" type="email" placeholder="Enter your email" /></div>
+              <div class="field"><label for="message">Message</label><textarea id="message" placeholder="Write your message"></textarea></div>
+              <button class="btn primary" type="submit">Send Message</button>
+            </form>
+          </div>
+          <div class="card glass reveal">
+            <h3>Digital Presence Grid</h3>
+            <p>Replace these placeholders with your real links for a complete professional profile.</p>
+            <div class="social-grid">
+              <div class="social-card"><small>GitHub</small><strong>yourusername</strong></div>
+              <div class="social-card"><small>LinkedIn</small><strong>your-profile</strong></div>
+              <div class="social-card"><small>YouTube</small><strong>your-channel</strong></div>
+              <div class="social-card"><small>Email</small><strong>your@email.com</strong></div>
+            </div>
+            <div class="chip-row" style="margin-top:18px;"><span class="chip">GitHub Pages Ready</span><span class="chip">Responsive Layout</span><span class="chip">SEO Ready</span><span class="chip">Custom Domain Later</span></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section>
+      <div class="container">
+        <div class="card glass reveal terminal">
+          <div class="terminal-top"><div class="terminal-dots"><span></span><span></span><span></span></div><small style="color: var(--muted);">identity.system / terminal</small></div>
+          <div class="terminal-body">
+            <div><span style="color:var(--cyan)">$</span> boot profile --mode infinity</div>
+            <div>Loading futuristic interface core...</div>
+            <div><span style="color:var(--cyan)">$</span> scan talents</div>
+            <div>web design / branding / video creation / entrepreneurship</div>
+            <div><span style="color:var(--cyan)">$</span> target career</div>
+            <div class="typing">future cybersecurity engineer + data scientist</div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="container">
+      <div class="footer-box glass">
+        <div>
+          <strong style="display:block;color:var(--text);margin-bottom:4px;">© 2026 Nudam Lakdiv</strong>
+          <span>Infinity-level futuristic portfolio experience.</span>
+        </div>
+        <div class="footer-socials">
+          <a href="#">GitHub</a>
+          <a href="#">LinkedIn</a>
+          <a href="#">YouTube</a>
+          <a href="#">Email</a>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <div class="dock">
+    <a href="#about">A</a>
+    <a href="#projects">P</a>
+    <a href="#contact">C</a>
+  </div>
+
+  <button class="btn scroll-top" id="scrollTopBtn">Top</button>
+
+  <div class="modal" id="profileModal">
+    <div class="modal-card glass">
+      <div class="modal-top"><h3>AI Profile Summary</h3><button class="mini-btn" id="closeProfileModal">Close</button></div>
+      <p style="color: var(--muted); line-height: 1.8;">Nudam Lakdiv is presented here as a premium future-focused creator profile: a student, entrepreneur, creative web designer, and ambitious technology learner building a strong path toward cybersecurity engineering and data science.</p>
+      <div class="chip-row" style="margin-top:16px;"><span class="chip">Student</span><span class="chip">Entrepreneur</span><span class="chip">Web Designer</span><span class="chip">Creative Thinker</span><span class="chip">Future Cybersecurity Engineer</span></div>
+    </div>
+  </div>
+
+  <div class="command-palette" id="commandPalette">
+    <div class="command-card glass">
+      <div class="command-top"><h3>Command Palette</h3><button class="mini-btn" id="closeCommand">Close</button></div>
+      <input class="command-input" id="commandInput" type="text" placeholder="Type a section name like projects, contact, skills..." />
+      <div class="command-list">
+        <div class="command-item" data-target="#about">Go to About</div>
+        <div class="command-item" data-target="#skills">Go to Skills</div>
+        <div class="command-item" data-target="#projects">Go to Projects</div>
+        <div class="command-item" data-target="#gallery">Go to Gallery</div>
+        <div class="command-item" data-target="#certificates">Go to Certificates</div>
+        <div class="command-item" data-target="#contact">Go to Contact</div>
+      </div>
+    </div>
+  </div>
+
+  <audio id="bgMusic" loop>
+    <source src="music.mp3" type="audio/mpeg" />
+  </audio>
+
+  <script>
+    const loadingScreen = document.getElementById('loadingScreen');
+    const loaderFill = document.getElementById('loaderFill');
+    const loaderPercent = document.getElementById('loaderPercent');
+    const loaderText = document.getElementById('loaderText');
+    const loadingMessages = ['Initializing interface core...','Loading visual matrix...','Syncing project universe...','Deploying AI systems...','Finalizing experience...'];
+    let progress = 0;
+    const loadingInterval = setInterval(() => {
+      progress += Math.floor(Math.random() * 12) + 6;
+      if (progress > 100) progress = 100;
+      loaderFill.style.width = progress + '%';
+      loaderPercent.textContent = progress + '%';
+      loaderText.textContent = loadingMessages[Math.min(loadingMessages.length - 1, Math.floor(progress / 22))];
+      if (progress >= 100) {
+        clearInterval(loadingInterval);
+        setTimeout(() => loadingScreen.classList.add('hidden'), 500);
+      }
+    }, 140);
+
+    const introVideo = document.getElementById('introVideo');
+    document.getElementById('enterSiteBtn').onclick = () => introVideo.classList.remove('active');
+    document.getElementById('skipIntroBtn').onclick = () => introVideo.classList.remove('active');
+
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('show');
+          entry.target.querySelectorAll('.skill-fill').forEach(fill => fill.style.width = fill.dataset.width);
+        }
+      });
+    }, { threshold: 0.12 });
+    document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+
+    document.querySelectorAll('.metric strong[data-count]').forEach(counter => {
+      const target = +counter.dataset.count;
+      let current = 0;
+      const step = Math.max(1, Math.ceil(target / 40));
+      const run = () => {
+        current += step; if (current > target) current = target; counter.textContent = current; if (current < target) requestAnimationFrame(run);
+      };
+      setTimeout(run, 800);
+    });
+
+    const visitorCountEl = document.getElementById('visitorCount');
+    let visits = Number(localStorage.getItem('nl-visits') || '0') + 1;
+    localStorage.setItem('nl-visits', visits);
+    visitorCountEl.textContent = visits;
+
+    const clockText = document.getElementById('clockText');
+    function updateClock(){
+      const now = new Date();
+      clockText.textContent = now.toLocaleTimeString();
+    }
+    updateClock(); setInterval(updateClock, 1000);
+
+    const scrollProgress = document.getElementById('scrollProgress');
+    window.addEventListener('scroll', () => {
+      const h = document.documentElement.scrollHeight - window.innerHeight;
+      const p = h > 0 ? (window.scrollY / h) * 100 : 0;
+      scrollProgress.style.width = p + '%';
+      scrollTopBtn.classList.toggle('show', window.scrollY > 500);
+    }, { passive: true });
+
+    const cursorGlow = document.getElementById('cursorGlow');
+    const cursorRing = document.getElementById('cursorRing');
+    window.addEventListener('mousemove', (e) => {
+      cursorGlow.style.left = e.clientX + 'px'; cursorGlow.style.top = e.clientY + 'px';
+      cursorRing.style.left = e.clientX + 'px'; cursorRing.style.top = e.clientY + 'px';
+    });
+    document.querySelectorAll('a, button, input, textarea, .command-item, .project-card, .gallery-dot').forEach(el => {
+      el.addEventListener('mouseenter', () => { cursorRing.style.width='52px'; cursorRing.style.height='52px'; cursorRing.style.borderColor='rgba(65,242,255,.75)'; });
+      el.addEventListener('mouseleave', () => { cursorRing.style.width='34px'; cursorRing.style.height='34px'; cursorRing.style.borderColor='rgba(255,255,255,.45)'; });
+    });
+
+    const filterButtons = document.querySelectorAll('.filter-btn');
+    const projects = document.querySelectorAll('[data-category]');
+    filterButtons.forEach(btn => btn.addEventListener('click', () => {
+      const filter = btn.dataset.filter;
+      filterButtons.forEach(b => b.classList.remove('active'));
+      btn.classList.add('active');
+      projects.forEach(card => card.style.display = (filter === 'all' || card.dataset.category === filter) ? '' : 'none');
+    }));
+
+    const profileModal = document.getElementById('profileModal');
+    document.getElementById('openProfileModal').onclick = () => profileModal.classList.add('active');
+    document.getElementById('closeProfileModal').onclick = () => profileModal.classList.remove('active');
+    profileModal.addEventListener('click', (e) => { if (e.target === profileModal) profileModal.classList.remove('active'); });
+
+    const commandPalette = document.getElementById('commandPalette');
+    const commandInput = document.getElementById('commandInput');
+    const openCommand = () => { commandPalette.classList.add('active'); setTimeout(() => commandInput.focus(), 50); };
+    const closeCommand = () => commandPalette.classList.remove('active');
+    document.getElementById('commandToggle').onclick = openCommand;
+    document.getElementById('closeCommand').onclick = closeCommand;
+    commandPalette.addEventListener('click', (e) => { if (e.target === commandPalette) closeCommand(); });
+    document.querySelectorAll('.command-item').forEach(item => item.addEventListener('click', () => { document.querySelector(item.dataset.target)?.scrollIntoView({behavior:'smooth'}); closeCommand(); }));
+    commandInput.addEventListener('input', () => {
+      const v = commandInput.value.toLowerCase();
+      document.querySelectorAll('.command-item').forEach(item => item.style.display = item.textContent.toLowerCase().includes(v) ? '' : 'none');
+    });
+    window.addEventListener('keydown', (e) => {
+      if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === 'k') { e.preventDefault(); openCommand(); }
+      if (e.key === 'Escape') { closeCommand(); profileModal.classList.remove('active'); }
+    });
+
+    document.querySelectorAll('.project-open').forEach(btn => btn.addEventListener('click', () => {
+      profileModal.querySelector('h3').textContent = btn.dataset.title;
+      profileModal.querySelector('p').textContent = btn.dataset.text;
+      profileModal.classList.add('active');
+    }));
+
+    const scrollTopBtn = document.getElementById('scrollTopBtn');
+    scrollTopBtn.onclick = () => window.scrollTo({ top: 0, behavior: 'smooth' });
+
+    document.querySelectorAll('.card').forEach(card => {
+      card.addEventListener('mousemove', (e) => {
+        const rect = card.getBoundingClientRect();
+        const x = e.clientX - rect.left; const y = e.clientY - rect.top;
+        const rotateY = ((x / rect.width) - 0.5) * 8; const rotateX = ((y / rect.height) - 0.5) * -8;
+        card.style.transform = `perspective(1000px) rotateX(${rotateX}deg) rotateY(${rotateY}deg) translateY(-3px)`;
+      });
+      card.addEventListener('mouseleave', () => card.style.transform = '');
+    });
+
+    const galleryTrack = document.getElementById('galleryTrack');
+    const galleryDots = [...document.querySelectorAll('.gallery-dot')];
+    let galleryIndex = 0;
+    function setGallery(index){
+      galleryIndex = index;
+      galleryTrack.style.transform = `translateX(-${index * 100}%)`;
+      galleryDots.forEach((dot, i) => dot.classList.toggle('active', i === index));
+    }
+    galleryDots.forEach((dot, i) => dot.addEventListener('click', () => setGallery(i)));
+    setInterval(() => setGallery((galleryIndex + 1) % galleryDots.length), 4500);
+
+    const chatInput = document.getElementById('chatInput');
+    const chatSend = document.getElementById('chatSend');
+    const chatMessages = document.getElementById('chatMessages');
+    const botReplies = {
+      skills: 'My strongest areas include modern web design, creative direction, branding, content production, and future-focused tech learning.',
+      projects: 'This portfolio highlights web projects, branding systems, and cinematic creative showcases. Replace placeholders with your real work.',
+      services: 'Possible services include portfolio design, personal branding, poster design, business landing pages, and visual content creation.',
+      career: 'The long-term mission is cybersecurity engineering and data science with strong creative and entrepreneurial foundations.',
+      default: 'I can answer about skills, projects, services, profile, and future goals.'
+    };
+    function addMsg(text, type){ const div = document.createElement('div'); div.className = `msg ${type}`; div.textContent = text; chatMessages.appendChild(div); chatMessages.scrollTop = chatMessages.scrollHeight; }
+    function botReply(){
+      const q = chatInput.value.trim(); if (!q) return;
+      addMsg(q, 'user');
+      const lower = q.toLowerCase();
+      let reply = botReplies.default;
+      if (lower.includes('skill')) reply = botReplies.skills;
+      else if (lower.includes('project')) reply = botReplies.projects;
+      else if (lower.includes('service')) reply = botReplies.services;
+      else if (lower.includes('career') || lower.includes('future')) reply = botReplies.career;
+      chatInput.value = '';
+      setTimeout(() => addMsg(reply, 'bot'), 420);
+    }
+    chatSend.onclick = botReply;
+    chatInput.addEventListener('keydown', (e) => { if (e.key === 'Enter') botReply(); });
+
+    document.querySelectorAll('.page-tab').forEach(btn => btn.addEventListener('click', () => {
+      document.querySelectorAll('.page-tab').forEach(b => b.classList.remove('active'));
+      document.querySelectorAll('.page-panel').forEach(p => p.classList.remove('active'));
+      btn.classList.add('active');
+      document.getElementById(btn.dataset.page).classList.add('active');
+    }));
+
+    document.querySelectorAll('.theme-btn').forEach(btn => btn.addEventListener('click', () => {
+      document.querySelectorAll('.theme-btn').forEach(b => b.classList.remove('active'));
+      btn.classList.add('active');
+      document.body.classList.remove('theme-neon','theme-royal','theme-light');
+      document.body.classList.add(btn.dataset.theme);
+      localStorage.setItem('nl-theme', btn.dataset.theme);
+    }));
+    const savedTheme = localStorage.getItem('nl-theme');
+    if (savedTheme) {
+      document.body.classList.remove('theme-neon','theme-royal','theme-light');
+      document.body.classList.add(savedTheme);
+      document.querySelectorAll('.theme-btn').forEach(b => b.classList.toggle('active', b.dataset.theme === savedTheme));
+    }
+
+    const music = document.getElementById('bgMusic');
+    const musicToggle = document.getElementById('musicToggle');
+    let musicPlaying = false;
+    musicToggle.addEventListener('click', async () => {
+      try {
+        if (!musicPlaying) { await music.play(); musicPlaying = true; musicToggle.classList.add('playing'); musicToggle.textContent = 'Music On'; }
+        else { music.pause(); musicPlaying = false; musicToggle.classList.remove('playing'); musicToggle.textContent = 'Music'; }
+      } catch (e) { alert('Add a file named music.mp3 to enable background music.'); }
+    });
+
+    const canvas = document.getElementById('bgCanvas');
+    const ctx = canvas.getContext('2d');
+    let particles = [];
+    function resizeCanvas(){
+      canvas.width = window.innerWidth * devicePixelRatio;
+      canvas.height = window.innerHeight * devicePixelRatio;
+      canvas.style.width = window.innerWidth + 'px';
+      canvas.style.height = window.innerHeight + 'px';
+      ctx.setTransform(devicePixelRatio, 0, 0, devicePixelRatio, 0, 0);
+      initParticles();
+    }
+    function initParticles(){
+      const count = Math.min(120, Math.floor(window.innerWidth / 12));
+      particles = Array.from({length: count}, () => ({ x: Math.random()*window.innerWidth, y: Math.random()*window.innerHeight, vx:(Math.random()-.5)*.35, vy:(Math.random()-.5)*.35, r: Math.random()*1.8 + .6 }));
+    }
+    function animateParticles(){
+      ctx.clearRect(0, 0, window.innerWidth, window.innerHeight);
+      const accent = getComputedStyle(document.body).getPropertyValue('--cyan').trim() || '#41f2ff';
+      particles.forEach((p,i)=>{
+        p.x += p.vx; p.y += p.vy; if (p.x < 0 || p.x > window.innerWidth) p.vx *= -1; if (p.y < 0 || p.y > window.innerHeight) p.vy *= -1;
+        ctx.beginPath(); ctx.fillStyle = accent; ctx.globalAlpha = .55; ctx.arc(p.x, p.y, p.r, 0, Math.PI*2); ctx.fill();
+        for (let j=i+1;j<particles.length;j++){
+          const q = particles[j]; const dx = p.x-q.x; const dy = p.y-q.y; const dist = Math.hypot(dx,dy);
+          if (dist < 110){ ctx.beginPath(); ctx.strokeStyle = accent; ctx.globalAlpha = .08 * (1 - dist / 110); ctx.moveTo(p.x,p.y); ctx.lineTo(q.x,q.y); ctx.stroke(); }
+        }
+      });
+      ctx.globalAlpha = 1; requestAnimationFrame(animateParticles);
+    }
+    resizeCanvas(); animateParticles(); window.addEventListener('resize', resizeCanvas);
+  </script>
+</body>
+</html>
